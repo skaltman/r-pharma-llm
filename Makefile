@@ -5,8 +5,8 @@ QUARTO_PATH ?= /usr/local/bin/quarto
 .PHONY: install-quarto
 install-quarto:
 	@echo "🔵 Installing quarto"
-	@if ! [ -z $(command -v qvm)]; then \
-		@echo "Error: qvm is not installed. Please visit https://github.com/dpastoor/qvm/releases/ to install it." >&2 \
+	@if ! command -v qvm >/dev/null 2>&1; then \
+		echo "Error: qvm is not installed. Please visit https://github.com/dpastoor/qvm/releases/ to install it." >&2; \
 		exit 1; \
 	fi
 	qvm install v${QUARTO_VERSION}
